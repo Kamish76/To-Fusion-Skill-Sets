@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 ### Added
+- **[to-fusion-flexi-printability]**: Added automated B-Rep P_flexi printability auditor, Hard-Fail Gates, material presets, and clearance ladder coupon generator
+- **[to-fusion-flexi-multicolor]**: Added AMS/MMU multi-color flush inlay and unified STEP/3MF export skill
+- **[to-fusion-flexi-articulator]**: Added print-in-place flexi articulator skill with mandatory Pre-CAD Decision Gate, 8-mechanism taxonomy, V-cut kinematics, non-linear scaling clamps, and setByPath spine cutter pipeline
+- **[to-fusion-inspect]**: Added read-only Fusion 360 scene census and non-destructive working-copy sandbox cloner
 - **[text-to-fusion]**: Codified 45-deg crowned DFM hexagons, isotropic lattice strut formulas, internal partition auditing, and profile filtering
 ---
 
