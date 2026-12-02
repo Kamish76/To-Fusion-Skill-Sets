@@ -155,3 +155,75 @@ Executing CAD animation scripts or GIF compilation on vanilla Windows systems or
 
 ### The Solution
 Implement the zero-dependency Windows Presentation Foundation (`System.Windows.Media.Imaging.GifBitmapEncoder`) with binary `NETSCAPE2.0` looping block and Graphic Control Extension (GCE) delay splicing (`compile_ping_pong_gif_powershell`). It compiles native looping GIF89a animations using built-in Windows PowerShell without installing any packages.
+
+---
+
+## 11. Part Design Single-Component Block (`addNewComponent` Failure)
+
+### The Trap
+Newer Fusion 360 documents default to `PartDesignIntentType`, causing `root.occurrences.addNewComponent()` to raise:
+`RuntimeError: Failed to create component: Part Design documents can only contain one component`.
+
+### The Solution
+Auto-upgrade the document's `designIntent` to `HybridDesignIntentType` before creating occurrences:
+```python
+if (
+    hasattr(design, "designIntent")
+    and hasattr(adsk.fusion, "DesignIntentTypes")
+    and design.designIntent == adsk.fusion.DesignIntentTypes.PartDesignIntentType
+):
+    design.designIntent = adsk.fusion.DesignIntentTypes.HybridDesignIntentType
+```
+
+---
+
+## 12. Timeline Rollback Deletion (`TimelineObject` Has No `.deleteMe()`)
+
+### The Trap
+Iterating backward over `design.timeline` and calling `tl.item(i).deleteMe()` raises `AttributeError: 'TimelineObject' object has no attribute 'deleteMe'`.
+
+### The Solution
+Move the timeline marker to the target feature index and delete everything after it atomically:
+```python
+tl.markerPosition = start_idx
+tl.deleteAllAfterMarker()
+```
+
+---
+
+## 13. Fusion MCP Concurrency Trap (`execute_api_script` + `get_screenshot`)
+
+### The Trap
+Invoking `execute_api_script` and `get_screenshot` in parallel causes transient temp-file / main-thread contention: `RuntimeError: Failed to read the python script`.
+
+### The Solution
+Always execute `execute_api_script` sequentially to completion before issuing `get_screenshot` calls.
+
+---
+
+## 14. Conformal Zero-Overlap Pattern for Multi-Color / AMS Overlays
+
+### The Trap
+Manually matching a raised multi-color overlay (ribbon, bezel, inlay) to a filleted base body creates micro-gaps along fillets or volumetric overlaps that fail slicer AMS color assignment.
+
+### The Solution
+Embed the overlay profile `~0.5–0.6 mm` past the base body's filleted exterior (staying clear of internal cavities), then boolean-trim with `keepTools=True`:
+```python
+comb_in = combines.createInput(overlay_body, tool_coll)  # tool_coll = [base_body]
+comb_in.operation = adsk.fusion.FeatureOperations.CutFeatureOperation
+comb_in.isKeepToolBodies = True
+combines.add(comb_in)
+```
+Guarantees exact `0.00 mm³` interference and zero air gaps along every fillet.
+
+---
+
+## 15. Class-A Organic B-Rep Loops & Zero-Overhang Toppers
+
+### The Trap
+1. Extruding a closed `SketchFittedSpline` with a tight single-point apex and filleting its edges fails with `ASM_BL_BLEND_TOO_BIG` and produces boxy flat sides.
+2. Lofting horizontal decorative appendages (e.g., draped ribbon tails) using centered ellipses leaves a floating air gap above the mating face, creating unsupported FDM overhangs.
+
+### The Solution
+1. **Pinched-to-Flared Organic Forms:** Build loops via a **Centerline-Guided Multi-Section Loft** (`PlaneInput.setByDistanceOnPath` + `loftSections` + `centerLineOrRails.addCenterLine(path)`) with smoothly varying rounded-ribbon cross-sections (e.g., narrow at knot → wide at ear).
+2. **Zero-Overhang Appendages:** Use flat-bottomed, domed-top cross-sections anchored `~0.10 mm` below the mating face, then `Combine(Cut, keepTools=True)` against the base body for dead-flush, support-free FDM printability.
