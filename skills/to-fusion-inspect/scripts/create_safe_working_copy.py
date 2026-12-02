@@ -72,7 +72,17 @@ def create_safe_working_copy(
         for b in source_bodies
     ]
 
-    # 1. Create brand-new isolated top-level occurrence
+    # 1. Auto-upgrade Part Design documents to Hybrid Design so multi-component isolation succeeds
+    switched_to_hybrid = False
+    if (
+        hasattr(design, "designIntent")
+        and hasattr(adsk.fusion, "DesignIntentTypes")
+        and design.designIntent == adsk.fusion.DesignIntentTypes.PartDesignIntentType
+    ):
+        design.designIntent = adsk.fusion.DesignIntentTypes.HybridDesignIntentType
+        switched_to_hybrid = True
+
+    # 2. Create brand-new isolated top-level occurrence
     occ = root.occurrences.addNewComponent(adsk.core.Matrix3D.create())
     target_comp = occ.component
     target_comp.name = target_component_name
@@ -120,6 +130,7 @@ def create_safe_working_copy(
         "cloned_body_count": len(cloned_bodies),
         "cloned_bodies": cloned_names,
         "source_hidden": hide_source,
+        "switched_to_hybrid_design": switched_to_hybrid,
         "parity_ok": parity_ok,
         "parity_checks": parity_checks,
     }

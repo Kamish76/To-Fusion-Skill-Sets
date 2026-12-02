@@ -62,7 +62,7 @@ Present a concise **Scene Inspection Brief** to the user:
 ### Phase 3: Non-Destructive Working Copy Clone (`scripts/create_safe_working_copy.py`)
 Once the user approves which body(ies) to modify:
 1. Run `create_safe_working_copy(design, source_body_names, target_component_name, hide_source=True)`.
-2. The helper creates a brand-new top-level occurrence via `root.occurrences.addNewComponent(Matrix3D.create())`, copies each target solid B-Rep body into the new component (using `copyPasteBodies` with a `TemporaryBRepManager` base-feature fallback), hides the untouched source component/body, and asserts that:
+2. The helper automatically upgrades `PartDesignIntentType` documents to `HybridDesignIntentType` (so multi-component isolation succeeds), creates a brand-new top-level occurrence via `root.occurrences.addNewComponent(Matrix3D.create())`, copies each target solid B-Rep body into the new component (using `TemporaryBRepManager` into an isolated `BaseFeature`), hides the untouched source component/body, and asserts that:
    - The new working component contains the exact expected solid body count.
    - Bounding box dimensions match the source within `0.01 mm`.
    - The original source component was **not** modified or deleted.
