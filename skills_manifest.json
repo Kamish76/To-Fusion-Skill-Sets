@@ -32,7 +32,7 @@
         "fast_simplification>=0.2.0",
         "mapbox_earcut>=2.1.0"
       ],
-      "last_modified": "2026-11-04"
+      "last_modified": "2026-12-08"
     },
     "media-to-fusion": {
       "version": "1.0.0",
@@ -47,7 +47,7 @@
         "numpy>=2.0.0",
         "ezdxf>=1.4.0"
       ],
-      "last_modified": "2026-11-07"
+      "last_modified": "2026-12-08"
     },
     "text-to-fusion": {
       "version": "1.0.0",
@@ -58,7 +58,7 @@
         "skills/text-to-fusion/scripts/scaffold_text_model.py"
       ],
       "dependencies": [],
-      "last_modified": "2026-11-13"
+      "last_modified": "2026-12-08"
     },
     "to-fusion-sync": {
       "version": "1.0.0",
@@ -116,7 +116,7 @@
         "skills/to-fusion-flexi-articulator/scripts/spine_cutter_pipeline.py"
       ],
       "dependencies": [],
-      "last_modified": "2026-12-02"
+      "last_modified": "2026-12-08"
     },
     "to-fusion-flexi-multicolor": {
       "version": "1.0.0",
@@ -127,7 +127,7 @@
         "skills/to-fusion-flexi-multicolor/scripts/export_multicolor_assembly.py"
       ],
       "dependencies": [],
-      "last_modified": "2026-12-02"
+      "last_modified": "2026-12-08"
     },
     "to-fusion-flexi-printability": {
       "version": "1.0.0",
@@ -146,6 +146,6 @@
     "rules/fusion-autonomous-cad-rules.md",
     "rules/model-isolation-rules.md"
   ],
-  "last_updated": "2026-12-02T21:17:30.930986",
+  "last_updated": "2026-12-08T10:13:53.270097",
   "last_released": "2026-11-08"
 }

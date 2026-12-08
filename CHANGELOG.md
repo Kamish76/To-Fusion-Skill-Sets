@@ -11,6 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 ### Added
+- **[to-fusion-flexi-multicolor]**: Add Structural Bridge Color-Lock Rule, raised plaque typography pattern, and 0.4 mm nozzle stroke floor (Models 04-12)
+- **[3mf-to-fusion]**: Add 45-deg PIP double-cone hinges and PLA anti-racking boat-tail slider DFM upgrades (Model 05) to feature-reconstruction-recipes.md
+- **[to-fusion-flexi-articulator]**: Add print-tested Tall-Fin + 45-deg Bed Ramp + Full-360-deg Bell-Cup hinge (Model 06) and 2-DOF Radial Loop-and-Bar tentacle joint (Model 09) to joint-taxonomy.md
+- **[text-to-fusion]**: Add Cherry MX clicker/keycap patterns, Option B 45-deg stem reinforcement, base-mounted keychain lug, and C2 scalloped loft formula plus CHERRY_MX_CLICKER_SPEC in shared/hardware_library.py
+- **[media-to-fusion]**: Add Fusion API gotchas #16-#20 (setSymmetricExtent, loft Runge overshoot, OTF fontTools extraction, participantBodies, V1 polish copy) and Cherry MX clicker/keycap tolerances (Models 06-13)
 - **[to-fusion-flexi-printability]**: Added automated B-Rep P_flexi printability auditor, Hard-Fail Gates, material presets, and clearance ladder coupon generator
 - **[to-fusion-flexi-multicolor]**: Added AMS/MMU multi-color flush inlay and unified STEP/3MF export skill
 - **[to-fusion-flexi-articulator]**: Added print-in-place flexi articulator skill with mandatory Pre-CAD Decision Gate, 8-mechanism taxonomy, V-cut kinematics, non-linear scaling clamps, and setByPath spine cutter pipeline
