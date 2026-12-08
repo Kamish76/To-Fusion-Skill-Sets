@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0.0",
+  "name": "flexi-printability-rubric",
+  "weights": {
+    "adhesion": 0.25,
+    "clearance": 0.25,
+    "overhang": 0.20,
+    "strength": 0.20,
+    "hw_color": 0.10
+  },
+  "verdicts": {
+    "print_ready_min": 85.0,
+    "tuning_min": 65.0
+  },
+  "pillars": {
+    "adhesion": {
+      "pass_bed_area_mm2": 40.0,
+      "hard_fail_bed_area_mm2": 20.0,
+      "pass_hb_ratio": 2.0,
+      "warn_hb_ratio": 3.0,
+      "hard_fail_hb_ratio": 3.5
+    },
+    "clearance": {
+      "pass_xy_gap_pla_mm": 0.30,
+      "pass_xy_gap_petg_silk_mm": 0.35,
+      "hard_fail_xy_gap_pla_mm": 0.20,
+      "hard_fail_xy_gap_petg_silk_mm": 0.25,
+      "pass_z_bridge_gap_mm": 0.40,
+      "hard_fail_z_bridge_gap_mm": 0.30,
+      "missing_bottom_chamfer_deduction": 20.0
+    },
+    "overhang": {
+      "pass_angle_deg": 45.0,
+      "warn_angle_deg": 55.0,
+      "pass_bridge_span_mm": 10.0,
+      "warn_bridge_span_mm": 15.0,
+      "hard_fail_bridge_span_mm": 20.0
+    },
+    "strength": {
+      "pass_pin_mm": 2.5,
+      "mini_horizontal_pin_mm": 2.2,
+      "pass_wall_mm": 1.6,
+      "hard_fail_wall_mm": 1.0,
+      "silk_vertical_pin_warn_mm": 3.0,
+      "silk_vertical_pin_hard_fail_mm": 2.0
+    },
+    "hw_color": {
+      "pass_eyelet_bore_mm": 4.0,
+      "warn_eyelet_bore_mm": 3.0,
+      "pass_eyelet_wall_mm": 2.5,
+      "hard_fail_eyelet_wall_mm": 1.8,
+      "pass_eyelet_base_mm": 3.0,
+      "min_inlay_depth_mm": 0.60
+    }
+  }
+}

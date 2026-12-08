@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0.0",
+  "nozzle_baseline_mm": 0.4,
+  "layer_height_baseline_mm": 0.20,
+  "nozzle_0_6_xy_bump_mm": 0.10,
+  "materials": {
+    "PLA+": {
+      "role": "Default for keychains and toys",
+      "xy_gap_target_mm": [0.25, 0.30],
+      "xy_gap_floor_mm": 0.20,
+      "z_bridge_gap_mm": [0.40, 0.45],
+      "min_pin_mm": 2.2,
+      "min_wall_mm": 1.6,
+      "z_strength_derating": 1.0,
+      "print_temp_c": [195, 205],
+      "hdt_c": 54,
+      "notes": "Best all-around balance of crisp 0.25 mm break-free gaps and impact survival."
+    },
+    "PLA": {
+      "role": "Multi-color axolotls and display models",
+      "xy_gap_target_mm": [0.25, 0.35],
+      "xy_gap_floor_mm": 0.20,
+      "z_bridge_gap_mm": [0.40, 0.45],
+      "min_pin_mm": 2.2,
+      "min_wall_mm": 1.6,
+      "z_strength_derating": 0.80,
+      "print_temp_c": [190, 200],
+      "hdt_c": 57,
+      "notes": "Print ~15C cooler than structural profiles for crisp clearances; avoid thin brittle tips."
+    },
+    "Silk PLA": {
+      "role": "Display dragons and decorative models only",
+      "xy_gap_target_mm": [0.35, 0.40],
+      "xy_gap_floor_mm": 0.25,
+      "z_bridge_gap_mm": [0.45, 0.50],
+      "min_pin_mm": 3.0,
+      "min_wall_mm": 2.0,
+      "z_strength_derating": 0.32,
+      "print_temp_c": [210, 230],
+      "outer_wall_speed_mm_s": [30, 45],
+      "hdt_c": 55,
+      "notes": "Severe Z-axis anisotropy (-68% bending, -81% impact in Bambu Dual-Color TDS) and die swell. Prefer horizontal anchor bars over vertical Z-pins."
+    },
+    "PETG": {
+      "role": "EDC keychains and warm environments",
+      "xy_gap_target_mm": [0.35, 0.45],
+      "xy_gap_floor_mm": 0.25,
+      "z_bridge_gap_mm": [0.45, 0.50],
+      "min_pin_mm": 2.5,
+      "min_wall_mm": 1.6,
+      "z_strength_derating": 0.85,
+      "print_temp_c": [230, 250],
+      "hdt_c": 73,
+      "notes": "Must be dried (60-65C for 4-6 h); fine strings inside 0.20 mm gaps act as weld fibers."
+    }
+  }
+}
