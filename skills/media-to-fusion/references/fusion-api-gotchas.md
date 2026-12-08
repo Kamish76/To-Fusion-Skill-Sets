@@ -226,3 +226,136 @@ Text or numerals sketched on the front $XY$ plane and cut through the back face 
 
 ### The Solution
 For engravings on the $-Z$ face, construct numeral and letter strokes with horizontal mirroring (`flip_x=True`) and verify sequence reading order along the coordinate axis ($+X$ vs $-X$) to ensure numbers read naturally left-to-right when viewed from the back.
+
+---
+
+## 15. Part Design Single-Component Block (`addNewComponent` Failure)
+
+### The Trap
+Newer Fusion 360 documents default to `PartDesignIntentType`, causing `root.occurrences.addNewComponent()` to raise:
+`RuntimeError: Failed to create component: Part Design documents can only contain one component`.
+
+### The Solution
+Auto-upgrade the document's `designIntent` to `HybridDesignIntentType` before creating occurrences:
+```python
+if (
+    hasattr(design, "designIntent")
+    and hasattr(adsk.fusion, "DesignIntentTypes")
+    and design.designIntent == adsk.fusion.DesignIntentTypes.PartDesignIntentType
+):
+    design.designIntent = adsk.fusion.DesignIntentTypes.HybridDesignIntentType
+```
+
+---
+
+## 16. Timeline Rollback Deletion (`TimelineObject` Has No `.deleteMe()`)
+
+### The Trap
+Iterating backward over `design.timeline` and calling `tl.item(i).deleteMe()` raises `AttributeError: 'TimelineObject' object has no attribute 'deleteMe'`.
+
+### The Solution
+Move the timeline marker to the target feature index and delete everything after it atomically:
+```python
+tl.markerPosition = start_idx
+tl.deleteAllAfterMarker()
+```
+
+---
+
+## 17. Fusion MCP Concurrency Trap (`execute_api_script` + `get_screenshot`)
+
+### The Trap
+Invoking `execute_api_script` and `get_screenshot` in parallel causes transient temp-file / main-thread contention: `RuntimeError: Failed to read the python script`.
+
+### The Solution
+Always execute `execute_api_script` sequentially to completion before issuing `get_screenshot` calls.
+
+---
+
+## 18. Conformal Zero-Overlap Pattern for Multi-Color / AMS Overlays
+
+### The Trap
+Manually matching a raised multi-color overlay (ribbon, bezel, inlay) to a filleted base body creates micro-gaps along fillets or volumetric overlaps that fail slicer AMS color assignment.
+
+### The Solution
+Embed the overlay profile `~0.5–0.6 mm` past the base body's filleted exterior (staying clear of internal cavities), then boolean-trim with `keepTools=True`:
+```python
+comb_in = combines.createInput(overlay_body, tool_coll)  # tool_coll = [base_body]
+comb_in.operation = adsk.fusion.FeatureOperations.CutFeatureOperation
+comb_in.isKeepToolBodies = True
+combines.add(comb_in)
+```
+Guarantees exact `0.00 mm³` interference and zero air gaps along every fillet.
+
+---
+
+## 19. Class-A Organic B-Rep Loops & Zero-Overhang Toppers
+
+### The Trap
+1. Extruding a closed `SketchFittedSpline` with a tight single-point apex and filleting its edges fails with `ASM_BL_BLEND_TOO_BIG` and produces boxy flat sides.
+2. Lofting horizontal decorative appendages (e.g., draped ribbon tails) using centered ellipses leaves a floating air gap above the mating face, creating unsupported FDM overhangs.
+
+### The Solution
+1. **Pinched-to-Flared Organic Forms:** Build loops via a **Centerline-Guided Multi-Section Loft** (`PlaneInput.setByPath` + `loftSections` + `centerLineOrRails.addCenterLine(path)`) with smoothly varying rounded-ribbon cross-sections (e.g., narrow at knot → wide at ear).
+2. **Zero-Overhang Appendages:** Use flat-bottomed, domed-top cross-sections anchored `~0.10 mm` below the mating face, then `Combine(Cut, keepTools=True)` against the base body for dead-flush, support-free FDM printability.
+
+---
+
+## 20. `setSymmetricExtent(..., isFullLength=True)` Half-Width Trap
+
+### The Trap
+Passing a `half_width` value to `ExtrudeFeatureInput.setSymmetricExtent(dist, isFullLength=True)` silently **halves** the resulting solid thickness (`half_width / 2` per side), causing downstream side-face cuts (e.g., cabin windows, side pockets) to miss the body and emit `state=1` timeline warnings.
+
+### The Solution
+Always pass the **full** total span (`2 * half_width`) when `isFullLength=True` — or explicitly set `isFullLength=False` when passing a half-width:
+```python
+# Option A: Full span with isFullLength=True
+ext_in.setSymmetricExtent(mm(2.0 * half_width_mm), True)
+
+# Option B: Half span with isFullLength=False
+ext_in.setSymmetricExtent(mm(half_width_mm), False)
+```
+
+---
+
+## 21. Multi-Station Spline Loft Runge Overshoot ("Peanut" Bulging)
+
+### The Trap
+Lofting a long prismatic hull, pontoon, or constant-section tube with tapered ends through 5+ stations in a single `LoftFeature` introduces cubic spline Runge oscillation — creating visible "peanut" bulging along the straight section and unintended keel dips.
+
+### The Solution
+Split constant-section bodies with tapered ends into:
+1. A straight **`ExtrudeFeature`** for the uniform center barrel, and
+2. Short **2-station lofted end cones** (`LoftFeature`) joined via `CombineFeature` (`JoinFeatureOperation`).
+
+This produces laser-straight constant sections with smooth, mathematically exact fore/aft tapers.
+
+---
+
+## 22. OpenType CFF (`.otf`) Font Rejection by `SketchTexts.add()`
+
+### The Trap
+Autodesk Fusion 360's `SketchTexts.add()` API only loads TrueType (`.ttf` / `glyf`) fonts and rejects OpenType CFF (`.otf` / `OTTO` / `CFF `) fonts with `invalid input font name`.
+
+### The Solution
+Extract exact mathematical cubic Bezier and line contours directly from the `.otf` file using `fontTools` (`TTFont` + `RecordingPen` / `SegmentPen`), scale to the target cap height, and draw native editable `SketchLines` and `SketchFittedSplines` on the target planar face. Extrude upward with `NewBodyFeatureOperation` for zero-overlap multi-color AMS signage.
+
+---
+
+## 23. Cross-Body Boolean Leaks in Single-Component Multi-Body Designs
+
+### The Trap
+When building multiple zero-overlap bodies inside a single component (e.g., AMS multi-color flexis, plaques, or clickers), omitting `participantBodies` lets Fusion's default scope cut or join unintended neighboring bodies.
+
+### The Solution
+Explicitly assign `feat_in.participantBodies = [target_body]` on **every** `CutFeatureOperation`, `JoinFeatureOperation`, and `IntersectFeatureOperation` (extrudes, revolves, sweeps, and lofts).
+
+---
+
+## 24. Preserving User Manual Direct-Edit Polish Stacks Across Versions
+
+### The Trap
+When a user has hand-polished a body in the Fusion timeline (e.g., `DeleteFace`, `OffsetFaces`, cosmetic `Fillet` adjustments), regenerating that body from a Python script wipes their manual polish or risks breaking fragile face indices.
+
+### The Solution
+Freeze Version 1 untouched and build Version 2 in a separate sibling component (e.g., offset `+60 mm` along `+X`). Copy the user's exact polished `BRepBody` into the V2 component via `TemporaryBRepManager.get().copy(polished_body)` inside a clean `BaseFeature` (`base_feat.startEdit()` → `comp.bRepBodies.add(copied_body, base_feat)` → `base_feat.finishEdit()`), then apply only the new parametric upgrades to the remaining V2 bodies.

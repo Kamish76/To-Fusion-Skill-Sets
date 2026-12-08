@@ -32,7 +32,7 @@
         "fast_simplification>=0.2.0",
         "mapbox_earcut>=2.1.0"
       ],
-      "last_modified": "2026-11-04"
+      "last_modified": "2026-12-08"
     },
     "media-to-fusion": {
       "version": "1.0.0",
@@ -47,7 +47,7 @@
         "numpy>=2.0.0",
         "ezdxf>=1.4.0"
       ],
-      "last_modified": "2026-11-07"
+      "last_modified": "2026-12-08"
     },
     "text-to-fusion": {
       "version": "1.0.0",
@@ -58,7 +58,7 @@
         "skills/text-to-fusion/scripts/scaffold_text_model.py"
       ],
       "dependencies": [],
-      "last_modified": "2026-11-13"
+      "last_modified": "2026-12-08"
     },
     "to-fusion-sync": {
       "version": "1.0.0",
@@ -94,12 +94,58 @@
         "pillow>=11.0.0"
       ],
       "last_modified": "2026-11-08"
+    },
+    "to-fusion-inspect": {
+      "version": "1.0.0",
+      "name": "to-fusion-inspect",
+      "description": "Performs a strictly read-only inspection of the currently open Autodesk Fusion 360 document (components, B-Rep solids, bounding boxes, volumes, mesh triangle counts, T-Splines, user parameters, timeline health, and multi-view screenshots) and creates isolated non-destructive working-copy components before any modification.",
+      "entrypoint": "skills/to-fusion-inspect/SKILL.md",
+      "scripts": [
+        "skills/to-fusion-inspect/scripts/inspect_fusion_scene.py",
+        "skills/to-fusion-inspect/scripts/create_safe_working_copy.py"
+      ],
+      "dependencies": [],
+      "last_modified": "2026-12-02"
+    },
+    "to-fusion-flexi-articulator": {
+      "version": "1.0.0",
+      "name": "to-fusion-flexi-articulator",
+      "description": "Designs and converts solid, T-Spline Form, or preprocessed models in Autodesk Fusion 360 into articulated print-in-place flexi and wiggler 3D prints with a mandatory Pre-CAD Decision Gate, joint taxonomy, analytical V-cut kinematics, non-linear scaling clamps, and spine-aligned parametric boolean cutters.",
+      "entrypoint": "skills/to-fusion-flexi-articulator/SKILL.md",
+      "scripts": [
+        "skills/to-fusion-flexi-articulator/scripts/spine_cutter_pipeline.py"
+      ],
+      "dependencies": [],
+      "last_modified": "2026-12-08"
+    },
+    "to-fusion-flexi-multicolor": {
+      "version": "1.0.0",
+      "name": "to-fusion-flexi-multicolor",
+      "description": "Splits articulated Fusion 360 flexi bodies into zero-overlap multi-color regions (0.60-0.80 mm flush inlays, alternating tail petals) and exports unified multi-body STEP or 3MF files for Bambu Studio, OrcaSlicer, and PrusaSlicer AMS/MMU printing.",
+      "entrypoint": "skills/to-fusion-flexi-multicolor/SKILL.md",
+      "scripts": [
+        "skills/to-fusion-flexi-multicolor/scripts/export_multicolor_assembly.py"
+      ],
+      "dependencies": [],
+      "last_modified": "2026-12-08"
+    },
+    "to-fusion-flexi-printability": {
+      "version": "1.0.0",
+      "name": "to-fusion-flexi-printability",
+      "description": "Audits articulated print-in-place Fusion 360 B-Rep assemblies to compute a 0-100 Flexi Printability Factor across bed adhesion, tail knock-over stability, internal overhangs/bridges, joint clearances, Silk PLA Z-delamination risk, and keychain loop durability, plus generates 2-segment clearance ladder coupons.",
+      "entrypoint": "skills/to-fusion-flexi-printability/SKILL.md",
+      "scripts": [
+        "skills/to-fusion-flexi-printability/scripts/audit_flexi_printability.py",
+        "skills/to-fusion-flexi-printability/scripts/generate_flexi_clearance_coupon.py"
+      ],
+      "dependencies": [],
+      "last_modified": "2026-12-02"
     }
   },
   "rulesets": [
     "rules/fusion-autonomous-cad-rules.md",
     "rules/model-isolation-rules.md"
   ],
-  "last_updated": "2026-11-13T00:08:35.250012",
+  "last_updated": "2026-12-08T10:13:53.270097",
   "last_released": "2026-11-08"
 }

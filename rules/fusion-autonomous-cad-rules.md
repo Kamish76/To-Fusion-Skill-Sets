@@ -43,9 +43,17 @@ If the probe fails or times out, **STOP immediately**. Instruct the user to laun
 
 ---
 
-## 4. Component Occurrence Isolation
+## 4. Component Occurrence Isolation & Hybrid Design Auto-Upgrade
 Every distinct physical part or model must be contained in its own dedicated component occurrence:
 ```python
+# Auto-upgrade Part Design documents to Hybrid Design before creating occurrences
+if (
+    hasattr(design, "designIntent")
+    and hasattr(adsk.fusion, "DesignIntentTypes")
+    and design.designIntent == adsk.fusion.DesignIntentTypes.PartDesignIntentType
+):
+    design.designIntent = adsk.fusion.DesignIntentTypes.HybridDesignIntentType
+
 # Create dedicated component
 root = design.rootComponent
 transform = adsk.core.Matrix3D.create()
@@ -55,6 +63,7 @@ comp.name = "Part_Name"
 ```
 - **Never** leave bodies unparented on the root component.
 - **Never** modify bodies belonging to a sibling model or component without explicit intent.
+- When multiple bodies share one component (e.g., AMS multi-color parts), always assign `feat_in.participantBodies = [target_body]` on every `Cut`, `Join`, and `Intersect` feature to prevent cross-body leaks.
 
 ---
 
@@ -96,11 +105,18 @@ For 3D-printed assemblies and mechanical prototypes, standardize on standard met
 
 ---
 
-## 8. Non-Destructive Variant Management
+## 8. Non-Destructive Variant Management & User Polish Preservation
 When exploring design options or alternative geometries:
-- Model candidate variations in an isolated showroom component.
+- Model candidate variations in an isolated showroom or sibling component (e.g., `<Model>_V2` offset cleanly along `+X`).
 - Hide rejected or superseded bodies using `body.isLightBulbOn = False`.
 - **Never call `body.deleteMe()`** on features that might break downstream sketches or projections in the Fusion 360 timeline.
+- **Preserve User Manual Polish:** If the user applied manual direct-edit polish features (e.g., `DeleteFace`, `OffsetFaces`, custom fillets) on V1, freeze V1 untouched and carry the exact polished solid into V2 via `TemporaryBRepManager.get().copy(body)` inside a clean `BaseFeature`.
+
+---
+
+## 8b. Geometry Kernel Guardrails (`setSymmetricExtent` & Constant-Section Lofts)
+- **Full-Span Symmetric Extrude:** When calling `ExtrudeFeatureInput.setSymmetricExtent(dist, isFullLength=True)`, always pass the **full** span (`2 * half_width`), or explicitly pass `isFullLength=False` for a half-width.
+- **No Multi-Station Lofts Over Straight Spans:** For long constant-section hulls, pontoons, or tubes with tapered ends, extrude the straight center barrel (`ExtrudeFeature`) and `Combine > Join` short 2-station lofted end cones to avoid cubic spline Runge oscillation ("peanut" bulging).
 
 
 ---

@@ -529,3 +529,21 @@ def create_conical_pip_pivot(comp, base_body, center_pt_3d, r_base_mm, height_mm
     
     return extrudes.add(ext_in)
 ```
+
+---
+
+### 11.6 PLA DFM Upgrades for Cascading Sliders & 45° PIP Double-Cone Hinges
+
+When resizing or upgrading a reverse-engineered sliding mechanism for reliable FDM PLA printing (proven in Model 05 `05_Instax-Buch-V2`), apply these upgrades after 1:1 baseline diff verification:
+
+1. **45° Opposed PIP Double-Cone Hinges (Zero Horizontal Cylindrical Bridges):**
+   - Replace straight cylindrical pins/bores with opposed **`45°` conical pintles** (`R_base = 1.85 mm → R_tip = 0.35 mm` over `1.50 mm`) engaging **`45°` female conical sockets** (`R_mouth = 2.20 mm → apex 0.0` over `2.20 mm`, leaving `0.80 mm` rim wall).
+   - Delivers uniform **`0.389 mm`** perpendicular clearance and **`0.200 mm`** axial face clearance across every layer without horizontal bridge sag.
+2. **Anti-Racking Elongated Boat-Tail Guide Keys (`9.80 mm`):**
+   - Replace short transverse circular/obround pins (`~2.2 mm`) with elongated horizontal **boat-tail guide keys** (`7.40 mm` parallel flanks at `0.20 mm`/side slot clearance + `1.20 mm` tapered entry noses on each end narrowing to `1.20 mm`/side entry clearance). Prevents racking and binding on long-stroke cascading pages.
+3. **45° Self-Supporting Dovetail Overhang Ramps & Funnel Lead-Ins:**
+   - Replace unsupported horizontal overhang shelves (`0.70 mm` flat lip) with **`45.0°` overhang ramps** (`0.40 mm`/side lateral neck gap, `0.35 mm` axial / `0.247 mm` normal ramp gap).
+   - Add **`3.50 mm` funnel lead-in chamfers** at both ends of female rails and matching **`3.50 mm` boat-tail nose bevels** at both ends of male rails.
+   - Omit central `90°` compliant relief notches on male rails so they cannot catch mid-stroke on the female entrance face during closing.
+4. **First-Layer Elephant's-Foot Slot Reliefs & Bottom Ski-Tip Ramps:**
+   - Add **`0.35 mm`** first-layer elephant's-foot relief recesses around floor guide slots and **`1.20 × 0.40 mm` bottom ski-tip bevels** along leading/trailing slide edges so parts glide straight off the build plate.
