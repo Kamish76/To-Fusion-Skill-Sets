@@ -1,9 +1,11 @@
 # AMS / MMU Multi-Color Inlay, Purge & Export Rules
 
-## 1. Flush Inlay Geometry Rules
+## 1. Flush Inlay, Raised Typography & Zero-Overlap Topper Rules
 - **Minimum Depth:** `0.60–0.80 mm` (3–4 layers at `0.20 mm` layer height).
   - *Why:* Single-layer (`0.20 mm`) or 2-layer (`0.40 mm`) inlays allow dark backing filaments (black/red/navy) to bleed visually through white or pastel shells.
-- **Boolean Method:** Extrude or loft the inlay solid into the host segment to `0.60–0.80 mm` depth, then execute `Combine > Cut` with `isKeepToolBodies = True`. Both the host segment and the flush inlay remain discrete bodies in the **same parent component**.
+- **0.4 mm Nozzle Minimum Stroke Floor:** Keep debossed/inlaid text strokes `>= 0.80 mm`, curved parametric ribbon/knot inlays `>= 1.40 mm`, and omit `< 0.40 mm` micro-graduations (unprintable on 0.4 mm FDM nozzles).
+- **Boolean Method (Inlays & Embedded Toppers):** Extrude or loft the inlay, ribbon, star topper, or fused pom-pom solid into the host segment to `0.60–0.80 mm` depth (or full embed depth for toppers), then execute `Combine > Cut` with `isKeepToolBodies = True`. Both the host segment and accent remain discrete bodies in the **same parent component**.
+- **Raised Multi-Color Plaque Typography:** Extrude letter/logo profiles upward from the base plate's top face using `NewBodyFeatureOperation` so the base plate and every letter import as discrete zero-overlap bodies for instant 1-click AMS slot assignment.
 - **Zero-Overlap Requirement:** Always run `design.analyzeInterference()` across all visible bodies in the component. Any non-zero interference volume causes unpredictable color blotches in Bambu Studio and OrcaSlicer.
 
 ## 2. Minimizing AMS / MMU Purge Waste & Color Bleed
@@ -12,6 +14,7 @@ Single-nozzle multi-color changers purge on **every Z layer** containing multipl
 | Strategy | CAD / Slicer Action | Impact |
 | :--- | :--- | :--- |
 | **Horizontal Z-Plane Splits** | Align color boundaries along flat Z planes where aesthetically viable (e.g., hat brims, belly plates). | Collapses dozens of swaps into 1–2 layer changes. |
+| **Structural Bridge Color-Lock Rule** | Place horizontal Z-plane color splits **strictly below or above** load-bearing bridges and joint anchor bars (e.g., split at `Z = 2.60 mm` below `Z = 2.65..5.45 mm` anchor bars). | Prevents weak filament-swap layer interfaces inside load-bearing horizontal bridges or hinge pins. |
 | **Whole-Segment Color Alternation** | Assign alternating colors to discrete tail segments (e.g., pink / white chibi fox tail petals) rather than painting stripes across every segment. | Clean edges with fewer per-layer transitions on isolated zones. |
 | **Asymmetric Flushing Volumes** | Set **700+ mm³** for hard dark-to-light transitions (`red -> white`, `black -> white/natural`) vs. **100–300 mm³** for easy transitions (`white -> black`). | Eliminates grey/pink tinting on white shells without wasting filament on easy swaps. |
 | **Disable "Flush into Infill" on Light Shells** | Keep `Flush into objects' infill` **OFF** whenever outer walls are white, cream, or pastel. | Prevents dark purge material from shadowing through light shells. |
