@@ -38,3 +38,19 @@ Standardized non-printed hardware joint replacing fragile printed pins with off-
 | **Sliding Fit** | Removable organizer trays | **`0.40 mm` total** (`0.20 mm` per side) | Prevents binding in deep tray pockets |
 | **Snap-Fit / Interlock** | Latch tongues, H-clips | **`0.30 mm` total** (`0.15 mm` per side) | Snap cantilever beam thickness $1.2 - 1.6\text{ mm}$ |
 | **Press-Fit** | Captive hex nuts, magnets | **`0.15 - 0.20 mm` total** | Snug friction lock without splitting layers |
+
+---
+
+## 3. Cherry MX Switch Clickers & 1u Artisan Keycaps (0.4 mm Nozzle)
+
+Empirically verified across Models 07 (`07_Christmas-Tree-Clicker`), 10 (`10_Gift-Box-Keycap`), 11 (`11_Gift-Box-Clicker` V1/V2), and 12 (`12_Santa-Hat-Clicker`):
+
+| Feature | Verified FDM Spec | Rationale |
+| :--- | :--- | :--- |
+| **MX Snap-In Plate Cutout** | **`14.00 × 14.00 mm`** × **`1.50 mm`** plate thick (`14.00 × 15.60 mm` N/S clip chamber) | Exact nominal cutout gives a tight, zero-wiggle snap-fit on calibrated FDM printers (prefer `14.00 mm` over loose `14.15 mm`). |
+| **Unclipped Pin Chamber** | **`>= 8.80 mm`** below plate (`>= 11.50 mm` total base with `1.20 mm` closed floor) | Fits standard 3-pin & 5-pin Cherry MX / Gateron / Kailh switches with zero pin clipping and a flat, desk-safe bottom. |
+| **Telescoping Skirt Clearance** | **`>= 0.40 mm`/side** over base or proud ribbon (`-4.00 mm` stroke) | Smooth zero-snag click travel; verify `0.0000 mm³` interference at `0.0`, `-2.0`, and `-4.0 mm`. |
+| **Bottom-Out Overhang Guard** | **`>= 1.00 mm`** clearance at `-4.00 mm` compression | Prevents overhanging cap features (e.g., Santa hat pom-pom) from colliding with a wider base brim at bottom-out. |
+| **1u Keycap Female MX Stem** | `Ø 5.60 mm` boss, **`4.20 × 1.35 × 6.00 mm`** cross-slot, `14.10 mm` switch cavity, `<= 18.40 mm` 1u span | Snug friction fit on MX cross stems while maintaining `>= 0.65 mm` clearance on a `19.05 mm` keyboard grid. |
+| **Option B Stem Reinforcement** | `360°` **`45°` conical root collar** (`1.20 mm` tall, `Ø 5.60 → Ø 8.00 mm`) + **`4 × 45°`-ramped gussets** (`1.60 mm` thick) | Eliminates `90°` internal overhangs under the keycap ceiling and prevents stem shear under desk or pocket click loads. |
+| **Keychain Clicker Lug** | `Ø 4.00 mm` bore, `>= 2.60 mm` radial wall on **base housing** (never on keycap) | Pulling keys from a pocket never pops the pressable keycap off the MX switch stem. |

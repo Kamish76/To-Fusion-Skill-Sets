@@ -11,7 +11,7 @@ from shared.cad_primitives import (
     make_dfm_hex_points, calc_dfm_hex_area,
     generate_dfm_honeycomb_grid, filter_profiles_by_area
 )
-from shared.hardware_library import MAKERS_SUPPLY_M3_STACKUP
+from shared.hardware_library import MAKERS_SUPPLY_M3_STACKUP, CHERRY_MX_CLICKER_SPEC
 from shared.scene_animator import clamp, smoothstep
 
 class TestSharedLibrary(unittest.TestCase):
@@ -101,6 +101,22 @@ class TestSharedLibrary(unittest.TestCase):
         self.assertEqual(s["through_bore_dia_mm"], 3.3)
         self.assertEqual(s["washer_outer_dia_mm"], 9.5)
         self.assertEqual(s["washer_thickness_mm"], 1.8)
+
+    def test_cherry_mx_clicker_spec(self):
+        s = CHERRY_MX_CLICKER_SPEC
+        self.assertEqual(s["plate_cutout_mm"], 14.00)
+        self.assertEqual(s["plate_thickness_mm"], 1.50)
+        self.assertGreaterEqual(s["pin_chamber_min_depth_mm"], 8.80)
+        self.assertAlmostEqual(
+            s["desk_floor_min_mm"] + s["pin_chamber_min_depth_mm"] + s["plate_thickness_mm"],
+            s["min_base_height_mm"],
+        )
+        self.assertEqual(s["click_stroke_mm"], 4.00)
+        self.assertGreaterEqual(s["telescoping_radial_clearance_mm"], 0.40)
+        self.assertEqual(s["stem_outer_dia_mm"], 5.60)
+        self.assertEqual(s["option_b_collar_angle_deg"], 45.0)
+        self.assertEqual(s["option_b_gusset_count"], 4)
+        self.assertEqual(s["keychain_lug_bore_dia_mm"], 4.00)
 
     def test_animation_easing(self):
         self.assertEqual(clamp(-5, 0, 10), 0)

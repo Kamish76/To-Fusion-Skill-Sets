@@ -17,6 +17,35 @@ MAKERS_SUPPLY_M3_STACKUP = {
     "compatible_nuts": ["Maker's Supply AB005 (DIN 934 M3 Hex Nut)"],
 }
 
+CHERRY_MX_CLICKER_SPEC = {
+    # Snap-in Switch Plate (proven across Models 07, 11 V2, 12)
+    "plate_cutout_mm": 14.00,                # Exact nominal 14.00x14.00 mm zero-wiggle snap-in fit
+    "plate_thickness_mm": 1.50,              # Standard MX clip-latch thickness
+    "clip_catch_chamber_ns_mm": 15.60,       # 14.00x15.60 mm N/S clip-catch clearance below plate
+    "pin_chamber_min_depth_mm": 8.80,        # Fits unclipped 3-pin & 5-pin MX/Gateron/Kailh switches
+    "desk_floor_min_mm": 1.20,               # Closed flat bottom floor thickness
+    "min_base_height_mm": 11.50,             # 1.20 floor + 8.80 pins + 1.50 plate
+    # Click Travel & Telescoping Skirt Clearances
+    "click_stroke_mm": 4.00,                 # Full compression (-4.00 mm), verify at 0 / -2 / -4 mm
+    "telescoping_radial_clearance_mm": 0.40, # Minimum per-side clearance over base or proud ribbon
+    "bottom_out_overhang_clearance_mm": 1.00,# Minimum clearance between upper appendages (e.g. pom-pom) & brim at -4 mm
+    # 1u Artisan Keycap & Female MX Stem
+    "keycap_1u_max_span_mm": 18.40,          # Leaves >= 0.65 mm pitch clearance on 19.05 mm MX grid
+    "switch_cavity_mm": 14.10,
+    "stem_outer_dia_mm": 5.60,
+    "stem_cross_len_mm": 4.20,
+    "stem_cross_thick_mm": 1.35,             # Tuned FDM press-fit for 0.4 mm nozzle
+    "stem_depth_mm": 6.00,
+    # Option B Support-Free Stem Reinforcement (Models 11 V2 & 12)
+    "option_b_collar_angle_deg": 45.0,       # 360-deg 45-deg conical root collar (zero 90-deg overhang)
+    "option_b_collar_height_mm": 1.20,       # Ø 5.60 -> Ø 8.00 mm transition at ceiling root
+    "option_b_gusset_count": 4,              # 4x 45-deg ramped & chamfered radial gussets
+    "option_b_gusset_thickness_mm": 1.60,
+    # Pocket Keychain Clicker Anchor (Model 12)
+    "keychain_lug_bore_dia_mm": 4.00,        # Mount on BASE housing (never pressable keycap)
+    "keychain_lug_min_radial_wall_mm": 2.60,
+}
+
 def generate_din_7991_screw(comp, length_mm=10.0, thread_dia_mm=3.0, head_dia_mm=6.0, head_h_mm=1.7, hex_socket_mm=2.0):
     """
     Returns a Python script snippet that models a DIN 7991 countersunk screw.

@@ -72,3 +72,24 @@ Where:
 For structural organizer trays and display boxes with wall height $< 70\text{ mm}$:
 - **Avoid:** $\ge 4$ rows of micro-hexagons ($R \le 3.5\text{ mm}$, $w \le 1.5\text{ mm}$) — creates 50+ isolated thin pillars per layer that flex and cause excessive retractions.
 - **Prefer:** **2 staggered rows** with cell width $9\text{--}12\text{ mm}$ and strut width $\ge 2.5\text{ mm}$ (~6–7 continuous perimeters with a $0.4\text{ mm}$ nozzle). This reduces retraction events by $>70\%$ and produces a durable, rigid lattice that prints cleanly without sagging.
+
+---
+
+## 6. Cherry MX Desk Clickers, Keychain Clickers & 1u Artisan Keycaps
+
+Proven architecture from Models 07, 10, 11 (V1/V2), and 12 (see `CHERRY_MX_CLICKER_SPEC` in `shared/hardware_library.py`):
+
+1. **Recessed Switch Plate for Authentic Silhouette Proportions:**
+   - Mounting a `14.00 × 14.00 mm` MX plate flush at the top of a base housing forces an awkwardly tall keycap lid (`16.5+ mm`).
+   - Recess the `1.50 mm` plate inside an open `20.00 × 20.00 mm` switch well (e.g., `5.5 mm` below the lower box top) to preserve iconic proportions (like a `68%` base / `32%` overhanging gift-box lid) while hiding the switch completely at rest.
+2. **Telescoping Skirt & 3-Point Stroke Proof:**
+   - Size the telescoping skirt bore with **`>= 0.40 mm`/side** clearance over the base housing (or proud wrapping ribbon) and verify `0.0000 mm³` interference via `analyzeInterference()` at `0.0 mm`, `-2.0 mm`, and `-4.0 mm` click stroke.
+   - Maintain **`>= 1.00 mm`** vertical clearance at bottom-out (`-4.0 mm`) beneath any overhanging cap feature (e.g., curled hat pom-pom over a wider brim).
+3. **Option B Support-Free Stem Reinforcement (Zero `90°` Internal Overhangs):**
+   - Replace floating horizontal stem ribs with a **`360°` `45°` conical root collar** (`1.20 mm` tall, `Ø 5.60 → Ø 8.00 mm`) plus **`4 × 45°`-ramped & chamfered gussets** (`1.60 mm` thick) beneath a `45°` conical ceiling.
+4. **Base-Mounted Keychain Lug & Anti-Snag Appendages:**
+   - Always integrate the `Ø 4.00 mm` (`>= 2.60 mm` radial wall) keychain lug into the **base housing** opposite asymmetric upper features — never on the pressable cap — and embed drooping tips/pom-poms `3–4 mm` into the main flank so nothing snags or snaps along Z layer lines.
+5. **Native $C^2$ Scalloped Organic Lofts (Support-Free Polymer-Clay Look):**
+   - For plush organic trees, clouds, or scalloped brims, generate closed $C^2$ splines using:
+     $$R(\theta) = R_{\min} + A \cdot \left(0.5\,(1 + \cos(N\theta))\right)^{0.65}$$
+   - Loft staggered tiers (`N = 9, 8, 7` lobes) with `<= 45°` undertucks and a `45°` revolved internal ceiling for 100% native B-Rep geometry with zero exterior supports.
