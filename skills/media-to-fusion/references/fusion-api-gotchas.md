@@ -225,5 +225,66 @@ Guarantees exact `0.00 mm³` interference and zero air gaps along every fillet.
 2. Lofting horizontal decorative appendages (e.g., draped ribbon tails) using centered ellipses leaves a floating air gap above the mating face, creating unsupported FDM overhangs.
 
 ### The Solution
-1. **Pinched-to-Flared Organic Forms:** Build loops via a **Centerline-Guided Multi-Section Loft** (`PlaneInput.setByDistanceOnPath` + `loftSections` + `centerLineOrRails.addCenterLine(path)`) with smoothly varying rounded-ribbon cross-sections (e.g., narrow at knot → wide at ear).
+1. **Pinched-to-Flared Organic Forms:** Build loops via a **Centerline-Guided Multi-Section Loft** (`PlaneInput.setByPath` + `loftSections` + `centerLineOrRails.addCenterLine(path)`) with smoothly varying rounded-ribbon cross-sections (e.g., narrow at knot → wide at ear).
 2. **Zero-Overhang Appendages:** Use flat-bottomed, domed-top cross-sections anchored `~0.10 mm` below the mating face, then `Combine(Cut, keepTools=True)` against the base body for dead-flush, support-free FDM printability.
+
+---
+
+## 16. `setSymmetricExtent(..., isFullLength=True)` Half-Width Trap
+
+### The Trap
+Passing a `half_width` value to `ExtrudeFeatureInput.setSymmetricExtent(dist, isFullLength=True)` silently **halves** the resulting solid thickness (`half_width / 2` per side), causing downstream side-face cuts (e.g., cabin windows, side pockets) to miss the body and emit `state=1` timeline warnings.
+
+### The Solution
+Always pass the **full** total span (`2 * half_width`) when `isFullLength=True` — or explicitly set `isFullLength=False` when passing a half-width:
+```python
+# Option A: Full span with isFullLength=True
+ext_in.setSymmetricExtent(mm(2.0 * half_width_mm), True)
+
+# Option B: Half span with isFullLength=False
+ext_in.setSymmetricExtent(mm(half_width_mm), False)
+```
+
+---
+
+## 17. Multi-Station Spline Loft Runge Overshoot ("Peanut" Bulging)
+
+### The Trap
+Lofting a long prismatic hull, pontoon, or constant-section tube with tapered ends through 5+ stations in a single `LoftFeature` introduces cubic spline Runge oscillation — creating visible "peanut" bulging along the straight section and unintended keel dips.
+
+### The Solution
+Split constant-section bodies with tapered ends into:
+1. A straight **`ExtrudeFeature`** for the uniform center barrel, and
+2. Short **2-station lofted end cones** (`LoftFeature`) joined via `CombineFeature` (`JoinFeatureOperation`).
+
+This produces laser-straight constant sections with smooth, mathematically exact fore/aft tapers.
+
+---
+
+## 18. OpenType CFF (`.otf`) Font Rejection by `SketchTexts.add()`
+
+### The Trap
+Autodesk Fusion 360's `SketchTexts.add()` API only loads TrueType (`.ttf` / `glyf`) fonts and rejects OpenType CFF (`.otf` / `OTTO` / `CFF `) fonts with `invalid input font name`.
+
+### The Solution
+Extract exact mathematical cubic Bezier and line contours directly from the `.otf` file using `fontTools` (`TTFont` + `RecordingPen` / `SegmentPen`), scale to the target cap height, and draw native editable `SketchLines` and `SketchFittedSplines` on the target planar face. Extrude upward with `NewBodyFeatureOperation` for zero-overlap multi-color AMS signage.
+
+---
+
+## 19. Cross-Body Boolean Leaks in Single-Component Multi-Body Designs
+
+### The Trap
+When building multiple zero-overlap bodies inside a single component (e.g., AMS multi-color flexis, plaques, or clickers), omitting `participantBodies` lets Fusion's default scope cut or join unintended neighboring bodies.
+
+### The Solution
+Explicitly assign `feat_in.participantBodies = [target_body]` on **every** `CutFeatureOperation`, `JoinFeatureOperation`, and `IntersectFeatureOperation` (extrudes, revolves, sweeps, and lofts).
+
+---
+
+## 20. Preserving User Manual Direct-Edit Polish Stacks Across Versions
+
+### The Trap
+When a user has hand-polished a body in the Fusion timeline (e.g., `DeleteFace`, `OffsetFaces`, cosmetic `Fillet` adjustments), regenerating that body from a Python script wipes their manual polish or risks breaking fragile face indices.
+
+### The Solution
+Freeze Version 1 untouched and build Version 2 in a separate sibling component (e.g., offset `+60 mm` along `+X`). Copy the user's exact polished `BRepBody` into the V2 component via `TemporaryBRepManager.get().copy(polished_body)` inside a clean `BaseFeature` (`base_feat.startEdit()` → `comp.bRepBodies.add(copied_body, base_feat)` → `base_feat.finishEdit()`), then apply only the new parametric upgrades to the remaining V2 bodies.
